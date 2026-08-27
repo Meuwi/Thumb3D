@@ -11,6 +11,8 @@ Wer viele STL- und 3MF-Dateien sammelt, sieht im Explorer nur graue Symbole und 
 - **Ein Bild für viele Dateien** – Häkchen in den Kacheln setzen, einmal speichern. Praktisch, wenn ein Modell aus vielen Teilen besteht.
 - **Stapelverarbeitung** über ganze Ordner samt Unterordnern.
 - **Rückgängig** – jeder Speichervorgang lässt sich zurücknehmen, auch Tage später.
+- **Dateitypen ein- und ausblenden** – je ein Häkchen für 3MF, STL, OBJ und GCODE, die Auswahl bleibt gespeichert.
+- **Update-Hinweis beim Start** mit Direkt-Download der neuen Version.
 
 ## Wo das Bild landet
 

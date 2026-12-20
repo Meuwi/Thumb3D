@@ -4,6 +4,10 @@ Thumb3D - Vorschaubilder fuer 3D-Druckdateien
 Rendert Vorschaubilder aus STL / 3MF / OBJ oder uebernimmt ein eigenes Bild
 (Datei, Zwischenablage, Drag & Drop) und legt es dort ab, wo man es braucht.
 
+Version 2.4
+  * 3MF: eigenes Bild wird ungeschnitten eingebettet (nicht mehr auf ein Quadrat
+    zugeschnitten); PNG daneben bleibt quadratisch
+
 Version 2.3
   * 3MF: alle drei MakerWorld-Titelbilder werden 680x510 gross geschrieben
 
@@ -78,7 +82,7 @@ except Exception:
     DND_FILES = None
 
 APP_NAME = "Thumb3D"
-APP_VERSION = "2.3"
+APP_VERSION = "2.4"
 
 # GitHub-Repository fuer die Update-Pruefung, z.B. "meuwi/Thumb3D".
 # Leer = das Programm sucht von sich aus nicht nach Updates.
@@ -289,7 +293,7 @@ def shell_refresh(paths) -> None:
         pass
 
 
-def apply_image(path, img, suffix, do_png, do_embed, do_folder, stash=None):
+def apply_image(path, img, suffix, do_png, do_embed, do_folder, stash=None, embed_img=None):
     """Bild ablegen. `stash(pfad)` sichert vorher den bisherigen Zustand."""
     done, errs = [], []
     keep = stash or (lambda p: None)
@@ -305,7 +309,7 @@ def apply_image(path, img, suffix, do_png, do_embed, do_folder, stash=None):
         try:
             keep(path)
             if path.lower().endswith(".3mf"):
-                mesh3d.embed_3mf_thumbnail(path, img)
+                mesh3d.embed_3mf_thumbnail(path, embed_img or img)
                 done.append("3MF")
             else:
                 mesh3d.embed_gcode_thumbnail(path, img)
@@ -1591,12 +1595,14 @@ class App:
             messagebox.showerror(APP_NAME, f"Bild konnte nicht geladen werden:\n{e}")
             return
         self.set_preview(img, dirty=True)
+        self.full_img = open_image(path)
         self.set_status("Bild geladen. Es bleibt stehen – hake jetzt die Kacheln an, "
                         "die es bekommen sollen, und klicke auf „Speichern“.", C["warn"])
         self._sync_targets()
 
     def set_preview(self, img: Image.Image | None, dirty: bool = False):
         self.preview_img = img
+        self.full_img = None      # ungeschnittenes Original (nur bei eigenem Bild)
         self.dirty = dirty and img is not None
         self.draw_preview()
         if hasattr(self, "btn_discard"):
@@ -1709,7 +1715,9 @@ class App:
         img = img.resize((max(1, round(img.width * r)), max(1, round(img.height * r))),
                          Image.LANCZOS)
         l, t = (img.width - size) // 2, (img.height - size) // 2
+        full = img
         self.set_preview(img.crop((l, t, l + size, t + size)), dirty=True)
+        self.full_img = full
         self.set_status("Bild aus Zwischenablage übernommen – jetzt „Speichern“.", C["warn"])
 
     def action_save(self):
@@ -1754,6 +1762,7 @@ class App:
         self.store_cfg()
         suffix = self.cfg.get("png_suffix", "")
         img = self.preview_img.copy()
+        full = self.full_img.copy() if self.full_img is not None else None
         q, stop = self.q, self.cancel
         self.cancel.clear()
         self._start("Speichere …", total=n)
@@ -1770,7 +1779,8 @@ class App:
                     break
                 d = os.path.dirname(p)
                 done, errs = apply_image(p, img, suffix, do_png, do_emb,
-                                         do_fic and d not in folders, stash=step.stash)
+                                         do_fic and d not in folders, stash=step.stash,
+                                         embed_img=full)
                 if do_fic:
                     folders.add(d)
                 all_done += done

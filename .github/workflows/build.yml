@@ -1,0 +1,59 @@
+name: Setup bauen
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Abhaengigkeiten
+        shell: bash
+        run: pip install pyinstaller pillow tkinterdnd2 numpy
+
+      - name: Grafiken erzeugen
+        shell: bash
+        run: python make_assets.py
+
+      - name: Programm bauen
+        shell: bash
+        run: |
+          python -m PyInstaller --noconfirm Thumb3D.spec
+          ls -la dist
+
+      - name: NSIS installieren
+        shell: pwsh
+        run: choco install nsis -y --no-progress
+
+      - name: Setup bauen
+        shell: pwsh
+        run: |
+          & "C:\Program Files (x86)\NSIS\makensis.exe" installer.nsi
+          Get-ChildItem dist
+
+      - name: Release anlegen und Setup anhaengen
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          if [ "${GITHUB_REF_TYPE}" != "tag" ]; then
+            TAG="v$(sed -n 's/.*APPVERSION  *"\(.*\)"/\1/p' installer.nsi | head -1)"
+          fi
+          FILE=$(ls dist/Thumb3D_Setup_*.exe | head -1)
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$FILE" --clobber
+          else
+            gh release create "$TAG" "$FILE" --title "Thumb3D ${TAG#v}" --notes-file RELEASE_NOTES.md --latest
+          fi

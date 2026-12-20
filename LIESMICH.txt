@@ -1,0 +1,10 @@
+Thumb3D - Vorschaubilder fuer 3D-Druckdateien
+
+Thumb3D rendert Vorschaubilder aus STL-, 3MF- und OBJ-Dateien oder uebernimmt
+ein eigenes Bild und legt es neben die Datei oder bettet es in 3MF/GCODE ein.
+
+Beim ersten Start meldet Windows SmartScreen evtl. eine unbekannte App:
+Rechtsklick auf die heruntergeladene Setup-Datei -> Eigenschaften ->
+unten "Zulassen" anhaken -> OK.
+
+Aenderungen, Rueckgaengig und Einstellungen: siehe Fragezeichen im Programm.

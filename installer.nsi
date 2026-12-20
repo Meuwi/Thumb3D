@@ -7,7 +7,6 @@
 ;--------------------------------------------------------------------------
 
 Unicode true
-Target amd64-unicode
 
 !define APPNAME     "Thumb3D"
 !define APPVERSION  "2.2"

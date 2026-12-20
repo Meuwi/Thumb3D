@@ -4,6 +4,9 @@ Thumb3D - Vorschaubilder fuer 3D-Druckdateien
 Rendert Vorschaubilder aus STL / 3MF / OBJ oder uebernimmt ein eigenes Bild
 (Datei, Zwischenablage, Drag & Drop) und legt es dort ab, wo man es braucht.
 
+Version 2.3
+  * 3MF: alle drei MakerWorld-Titelbilder werden 680x510 gross geschrieben
+
 Version 2.2
   * 3MF: die MakerWorld-Titelbilder (Auxiliaries/.thumbnails) werden in den
     Originalgroessen 240x180 / 680x510 / 251x188 geschrieben
@@ -75,7 +78,7 @@ except Exception:
     DND_FILES = None
 
 APP_NAME = "Thumb3D"
-APP_VERSION = "2.2"
+APP_VERSION = "2.3"
 
 # GitHub-Repository fuer die Update-Pruefung, z.B. "meuwi/Thumb3D".
 # Leer = das Programm sucht von sich aus nicht nach Updates.

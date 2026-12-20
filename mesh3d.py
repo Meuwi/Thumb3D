@@ -419,11 +419,12 @@ _THUMB_PATH = "Metadata/thumbnail.png"
 # stammen aus einer Original-Datei von Bambu Studio / MakerWorld. Windows
 # zeigt in der Vorschau nur herunter-, nie hochskaliert: ein 240x180-Bild
 # bleibt also klein. Deshalb wird jedes Bild mindestens in der Original-
-# groesse geschrieben, das mittlere in 680x510.
+# groesse geschrieben. Der Explorer zeigt thumbnail_3mf (240x180) in der
+# Vorschau und vergroessert nie - deshalb alle drei auf 680x510.
 COVER_SIZES = {
-    "thumbnail_3mf": (240, 180),
+    "thumbnail_3mf": (680, 510),
     "thumbnail_middle": (680, 510),
-    "thumbnail_small": (251, 188),
+    "thumbnail_small": (680, 510),
 }
 
 

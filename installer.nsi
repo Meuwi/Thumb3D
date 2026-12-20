@@ -9,7 +9,7 @@
 Unicode true
 
 !define APPNAME     "Thumb3D"
-!define APPVERSION  "2.2"
+!define APPVERSION  "2.3"
 !define PUBLISHER   "meuwi"
 !define EXENAME     "Thumb3D.exe"
 !define REGKEY      "Software\Microsoft\Windows\CurrentVersion\Uninstall\Thumb3D"
@@ -24,7 +24,7 @@ SetCompressor /SOLID lzma
 ShowInstDetails hide
 ShowUnInstDetails hide
 
-VIProductVersion "2.2.0.0"
+VIProductVersion "2.3.0.0"
 VIAddVersionKey /LANG=1031 "ProductName"     "${APPNAME}"
 VIAddVersionKey /LANG=1031 "FileDescription" "${APPNAME} Setup"
 VIAddVersionKey /LANG=1031 "FileVersion"     "${APPVERSION}"
